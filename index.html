@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>clax. — automação e I.A. aplicadas aos fluxos da sua operação</title>
+  <meta name="description" content="A Clax mapeia o que se repete na sua operação e separa com você o que vira regra, o que vira Assistente de I.A. e o que fica com uma pessoa. Cada entrega sai com registro de execução e um responsável.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0A0C10">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/fraunces-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" id="topo">
+    <div class="header-inner">
+      <a class="wordmark" href="#topo" aria-label="clax., início da página">clax<span class="wordmark-dot" aria-hidden="true">.</span></a>
+      <button class="menu-toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle-text">Menu</span>
+        <span class="menu-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#metodo">Método</a></li>
+          <li><a href="#perguntas">Perguntas</a></li>
+        </ul>
+        <a class="btn btn-solid nav-cta" href="#briefing">Mapear um fluxo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-stage wrap" id="hero-stage">
+        <div class="hero-copy">
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-line">O seu negócio.</span>
+            <span class="hero-line">Em <strong>outro ritmo.</strong></span>
+          </h1>
+          <p class="hero-lede">A Clax entra na sua operação, mapeia o que se repete e separa com você o que vira regra, o que vira I.A. e o que fica com uma pessoa. Cada entrega sai com registro de execução e um responsável nomeado.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#briefing">Mapear um fluxo</a>
+            <a class="btn btn-ghost" href="#metodo">Ver o método</a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="flow-visual" id="flow-visual">
+            <canvas id="flow-canvas" aria-hidden="true"></canvas>
+            <svg class="flow-fallback" viewBox="0 0 600 520" aria-hidden="true" focusable="false">
+              <g fill="#171D25" stroke="#91B9CC" stroke-width="1.2">
+                <polygon points="103,168 508,124 508,157 103,198"/>
+                <polygon points="98,255 514,220 514,254 98,286"/>
+                <polygon points="93,346 520,322 520,358 93,379"/>
+              </g>
+              <g stroke="#91B9CC" stroke-opacity=".6" stroke-width=".7">
+                <line x1="103" y1="176" x2="508" y2="133"/><line x1="103" y1="183" x2="508" y2="141"/><line x1="103" y1="190" x2="508" y2="149"/>
+                <line x1="98" y1="263" x2="514" y2="229"/><line x1="98" y1="270" x2="514" y2="237"/><line x1="98" y1="278" x2="514" y2="245"/>
+                <line x1="93" y1="354" x2="520" y2="331"/><line x1="93" y1="362" x2="520" y2="340"/><line x1="93" y1="371" x2="520" y2="349"/>
+              </g>
+              <g fill="#91B9CC"><rect x="543" y="138" width="4" height="4"/><rect x="549" y="235" width="4" height="4"/><rect x="555" y="338" width="4" height="4"/></g>
+            </svg>
+            <div class="flow-labels">
+              <span class="flow-label" data-lane="0">Regra</span>
+              <span class="flow-label" data-lane="1">I.A.</span>
+              <span class="flow-label" data-lane="2">Humano</span>
+            </div>
+            <div class="flow-receipt" id="flow-receipt">
+              <p class="receipt-head"><span>Registro</span><span>Simulação</span></p>
+              <p class="receipt-row"><span class="tnum">08h14</span> nota conferida</p>
+              <p class="receipt-row"><span class="tnum">08h21</span> revisão humana</p>
+            </div>
+          </div>
+          <figcaption class="flow-meta">
+            <span class="flow-caption" id="flow-caption">Cada tarefa, no caminho certo.</span>
+            <button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false">Pausar movimento</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section services" id="servicos" aria-labelledby="servicos-title" data-progress-section>
+      <div class="wrap">
+        <div class="services-head">
+          <h2 class="h2" id="servicos-title">Nem tudo é I.A. Nem tudo <strong>precisa</strong> ser.</h2>
+          <p class="section-lede">Antes de automatizar, cada tarefa recebe uma etiqueta. É ela que define como o trabalho roda e quem responde por ele.</p>
+        </div>
+
+        <dl class="lanes-legend">
+          <div class="legend-item">
+            <dt><svg class="lane-graphic" viewBox="0 0 240 76" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><g opacity=".32" stroke-dasharray="2 5"><path d="M0 14H240M0 38H240M0 62H240"/></g><path stroke-width="2" d="M0 57H40V38H89V18H143V38H190V57H240"/><g fill="currentColor"><path d="M37 35h6v6h-6zM86 15h6v6h-6zM140 15h6v6h-6zM187 35h6v6h-6z"/></g></svg>Regra</dt>
+            <dd>Critério objetivo. Roda como software comum, sempre do mesmo jeito.</dd>
+          </div>
+          <div class="legend-item">
+            <dt><svg class="lane-graphic" viewBox="0 0 240 76" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><g stroke-width="1.25"><path d="M0 8C58 8 66 63 114 48S175 18 240 38M0 18C56 18 70 60 114 46S180 22 240 38M0 28C55 28 74 54 114 43S184 26 240 38M0 38C55 38 76 47 114 40S189 30 240 38M0 48C56 48 78 41 114 37S189 34 240 38M0 58C58 58 76 32 114 34S189 38 240 38M0 68C60 68 76 24 114 31S189 42 240 38"/></g></svg>I.A.</dt>
+            <dd>Linguagem e triagem. Um Assistente de I.A. trabalha dentro de um escopo escrito.</dd>
+          </div>
+          <div class="legend-item">
+            <dt><svg class="lane-graphic" viewBox="0 0 240 76" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><path d="M0 40H99M131 40H157Q168 40 177 30L183 23Q192 14 205 14H240" stroke-width="2"/><path d="M127 46L181 60Q193 64 209 64H240" stroke-dasharray="3 5" opacity=".65"/><circle cx="115" cy="40" r="16" stroke-width="1.5"/><circle cx="115" cy="40" r="6" fill="currentColor"/></svg>Humano</dt>
+            <dd>Decisão, exceção e relação. Fica com uma pessoa, por desenho.</dd>
+          </div>
+        </dl>
+
+        <div class="services-body" id="services">
+          <div class="services-intro">
+            <h3 class="h3">Quatro coisas que fazemos. Cada uma diz qual é qual.</h3>
+          </div>
+          <div class="tablist" role="tablist" aria-label="Serviços da Clax" aria-orientation="vertical" hidden>
+            <button class="tab" type="button" role="tab" id="tab-regras" aria-controls="painel-regras" aria-selected="true"><span class="tab-name">Automação de regras</span><span class="tag tag-rule">Regra</span></button>
+            <button class="tab" type="button" role="tab" id="tab-assistentes" aria-controls="painel-assistentes" aria-selected="false" tabindex="-1"><span class="tab-name">Assistentes de I.A. com escopo</span><span class="tag tag-ai">I.A.</span></button>
+            <button class="tab" type="button" role="tab" id="tab-integracao" aria-controls="painel-integracao" aria-selected="false" tabindex="-1"><span class="tab-name">Integração entre sistemas</span><span class="tag tag-rule">Regra</span></button>
+            <button class="tab" type="button" role="tab" id="tab-sustentacao" aria-controls="painel-sustentacao" aria-selected="false" tabindex="-1"><span class="tab-name">Sustentação com responsável</span><span class="tag tag-human">Humano</span></button>
+          </div>
+
+          <div class="panels">
+            <article class="panel" id="painel-regras" aria-labelledby="titulo-regras">
+              <div class="panel-text">
+                <p class="panel-tag"><span class="tag tag-rule">Regra</span></p>
+                <h3 class="h3 panel-title" id="titulo-regras">Automação de regras</h3>
+                <p>O que tem critério objetivo vira rotina executada por software: conferir, lançar, conciliar, notificar. Sem improviso.</p>
+                <p class="panel-note">Cada execução fica registrada. Quando a regra não fecha, o caso vai para uma pessoa, com o motivo anexo.</p>
+              </div>
+              <div class="log" role="group" aria-label="Exemplo ilustrativo de registro: nota fiscal recebida">
+                <p class="log-head"><span>Registro de execução</span><span class="log-flag">Exemplo ilustrativo</span></p>
+                <p class="log-scenario">Nota fiscal chega por e-mail</p>
+                <ol class="log-rows">
+                  <li><span class="tnum">08h02</span><span>Nota recebida na caixa do financeiro</span><span class="tag tag-rule">Regra</span></li>
+                  <li><span class="tnum">08h02</span><span>CNPJ e valor conferidos contra o pedido</span><span class="tag tag-rule">Regra</span></li>
+                  <li><span class="tnum">08h03</span><span>Sem divergência: lançamento feito no ERP</span><span class="tag tag-rule">Regra</span></li>
+                  <li><span class="tnum">08h03</span><span>Com divergência: revisão do financeiro, sem lançamento</span><span class="tag tag-human">Humano</span></li>
+                </ol>
+                <p class="log-foot">Responsável pelo fluxo: financeiro. Horários fictícios.</p>
+              </div>
+            </article>
+
+            <article class="panel" id="painel-assistentes" aria-labelledby="titulo-assistentes">
+              <div class="panel-text">
+                <p class="panel-tag"><span class="tag tag-ai">I.A.</span></p>
+                <h3 class="h3 panel-title" id="titulo-assistentes">Assistentes de I.A. com escopo</h3>
+                <p>Atendem, informam e agendam dentro de limites escritos. O que não é deles, encaminham a uma pessoa, com contexto e protocolo.</p>
+                <p class="panel-note">O escopo é escrito antes da primeira mensagem: o que o Assistente responde, o que não responde e para quem encaminha.</p>
+              </div>
+              <div class="log" role="group" aria-label="Exemplo ilustrativo de registro: primeiro contato fora do expediente">
+                <p class="log-head"><span>Registro de execução</span><span class="log-flag">Exemplo ilustrativo</span></p>
+                <p class="log-scenario">Primeiro contato fora do expediente</p>
+                <ol class="log-rows">
+                  <li><span class="tnum">22h10</span><span>Mensagem respondida e motivo do contato coletado</span><span class="tag tag-ai">I.A.</span></li>
+                  <li><span class="tnum">22h11</span><span>Horários livres consultados na agenda</span><span class="tag tag-rule">Regra</span></li>
+                  <li><span class="tnum">22h12</span><span>Horário oferecido e confirmado com o cliente</span><span class="tag tag-ai">I.A.</span></li>
+                  <li><span class="tnum">08h00</span><span>Caso sensível entregue à recepção com resumo</span><span class="tag tag-human">Humano</span></li>
+                </ol>
+                <p class="log-foot">Responsável pelo fluxo: recepção. Horários fictícios.</p>
+              </div>
+            </article>
+
+            <article class="panel" id="painel-integracao" aria-labelledby="titulo-integracao">
+              <div class="panel-text">
+                <p class="panel-tag"><span class="tag tag-rule">Regra</span></p>
+                <h3 class="h3 panel-title" id="titulo-integracao">Integração entre sistemas</h3>
+                <p>ERP, agenda, CRM e planilha passam a conversar. O dado entra uma vez e chega onde precisa.</p>
+                <p class="panel-note">Não substituímos os seus sistemas. Ligamos os que já existem e registramos cada passagem de dado.</p>
+              </div>
+              <div class="log" role="group" aria-label="Exemplo ilustrativo de registro: reunião comercial encerrada">
+                <p class="log-head"><span>Registro de execução</span><span class="log-flag">Exemplo ilustrativo</span></p>
+                <p class="log-scenario">Reunião comercial encerrada</p>
+                <ol class="log-rows">
+                  <li><span class="tnum">16h30</span><span>Oportunidade atualizada no CRM</span><span class="tag tag-rule">Regra</span></li>
+                  <li><span class="tnum">16h31</span><span>Proposta gerada a partir do modelo aprovado</span><span class="tag tag-rule">Regra</span></li>
+                  <li><span class="tnum">16h31</span><span>Planilha de acompanhamento refletida</span><span class="tag tag-rule">Regra</span></li>
+                  <li><span class="tnum">17h05</span><span>Envio da proposta aprovado pela diretoria</span><span class="tag tag-human">Humano</span></li>
+                </ol>
+                <p class="log-foot">Responsável pelo fluxo: comercial. Horários fictícios.</p>
+              </div>
+            </article>
+
+            <article class="panel" id="painel-sustentacao" aria-labelledby="titulo-sustentacao">
+              <div class="panel-text">
+                <p class="panel-tag"><span class="tag tag-human">Humano</span></p>
+                <h3 class="h3 panel-title" id="titulo-sustentacao">Sustentação com responsável nomeado</h3>
+                <p>Depois de ir ao ar, o fluxo continua sendo acompanhado. Há um responsável pela revisão, que lê as exceções, ajusta o comportamento e responde por ele.</p>
+                <p class="panel-note">Quando a operação muda, o escopo muda junto, por escrito.</p>
+              </div>
+              <div class="log" role="group" aria-label="Exemplo ilustrativo de registro: relatório mensal">
+                <p class="log-head"><span>Registro de execução</span><span class="log-flag">Exemplo ilustrativo</span></p>
+                <p class="log-scenario">Fechamento do relatório mensal</p>
+                <ol class="log-rows">
+                  <li><span class="tnum">dia 01</span><span>Execuções do mês consolidadas a partir do registro</span><span class="tag tag-rule">Regra</span></li>
+                  <li><span class="tnum">dia 02</span><span>Exceções revisadas uma a uma</span><span class="tag tag-human">Humano</span></li>
+                  <li><span class="tnum">dia 03</span><span>Ajuste proposto e testado contra o critério de aceite</span><span class="tag tag-human">Humano</span></li>
+                  <li><span class="tnum">dia 05</span><span>Relatório entregue: o que rodou, o que falhou, o que mudou</span><span class="tag tag-human">Humano</span></li>
+                </ol>
+                <p class="log-foot">Responsável pela revisão: sustentação Clax. Datas fictícias.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="position-belt" aria-labelledby="belt-title">
+      <div class="wrap belt-bar"><h2 id="belt-title">O que <strong>não fazemos</strong>.</h2></div>
+      <div class="belt-window"><div class="belt-track"><div class="belt-copy" id="belt-copy">
+        <p><b>Não pedimos seus dados</b> para atormentá-lo com pedidos de reuniões em grupo aleatório.</p>
+        <p><b>Não misturamos</b> "programação" com "Inteligência Artificial", nem arrolamos centenas de clientes atendidos, para compensar falta de capacidade técnica.</p>
+        <p><b>Não oferecemos</b> assinaturas mensais de R$ 12.000,00 para "ser o time de IA" do seu negócio.</p>
+        <p><b>Também não contratamos</b> subcelebridades alheias à Tecnologia para nos promover em troca de remuneração ou participação nos nossos resultados.</p>
+      </div></div></div>
+    </section>
+
+    <section class="section method" id="metodo" aria-labelledby="metodo-title" data-progress-section>
+      <div class="wrap method-grid">
+        <div class="method-head">
+          <h2 class="h2" id="metodo-title">Quatro verbos. <strong>Nesta ordem.</strong></h2>
+          <p class="section-lede">Nada se automatiza antes de se entender. Cada etapa termina com uma entrega definida.</p>
+        </div>
+        <ol class="method-list" id="method-track">
+          <li class="step">
+            <span class="step-num tnum" aria-hidden="true">01</span>
+            <div class="step-body">
+              <h3 class="step-verb">Mapear</h3>
+              <p>Dentro da operação como ela é: quem faz o quê, quando, em que sistema, com que exceção.</p>
+              <p class="step-out"><span>Entrega</span> Mapa de fluxo</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num tnum" aria-hidden="true">02</span>
+            <div class="step-body">
+              <h3 class="step-verb">Priorizar</h3>
+              <p>Estabelecer com clareza quais serão os fluxos otimizados e os resultados após a nossa intervenção, com prazo certo de início e conclusão.</p>
+              <p class="step-out"><span>Entrega</span> Termo de escopo com critério de aceite</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num tnum" aria-hidden="true">03</span>
+            <div class="step-body">
+              <h3 class="step-verb">Construir</h3>
+              <p>Cada fluxo entra em produção com registro de execução e é testado contra o critério de aceite escrito, não contra uma impressão.</p>
+              <p class="step-out"><span>Entrega</span> Fluxo em produção, com registro</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num tnum" aria-hidden="true">04</span>
+            <div class="step-body">
+              <h3 class="step-verb">Sustentar</h3>
+              <p>Revisão das execuções, ajuste de comportamento e evolução do escopo quando a operação muda. Com um responsável nomeado.</p>
+              <p class="step-out"><span>Entrega</span> Relatório mensal</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section calc" id="conta" aria-labelledby="conta-title">
+      <div class="wrap calc-grid">
+        <div class="calc-head">
+          <h2 class="h2" id="conta-title">Faça a conta do seu cenário.</h2>
+          <p class="section-lede">Três números seus. A saída é um potencial em horas, para decidir se vale uma conversa. Não é previsão nem resultado.</p>
+        </div>
+        <form class="calc-panel" id="calc-form" aria-describedby="calc-note">
+          <div class="calc-inputs">
+            <noscript><p class="calc-nojs">Ative o JavaScript para recalcular. Os números abaixo são o cenário inicial ilustrativo.</p></noscript>
+            <div class="field-range">
+              <label for="calc-people">Pessoas que fazem tarefas repetidas</label>
+              <output class="range-value tnum" for="calc-people" id="calc-people-out">6</output>
+              <input type="range" id="calc-people" name="pessoas" min="1" max="40" step="1" value="6">
+            </div>
+            <div class="field-range">
+              <label for="calc-hours">Horas por semana, cada uma, nessas tarefas</label>
+              <output class="range-value tnum" for="calc-hours" id="calc-hours-out">8 h</output>
+              <input type="range" id="calc-hours" name="horas" min="1" max="30" step="1" value="8">
+            </div>
+            <div class="field-range">
+              <label for="calc-share">Parcela que você considera automatizável</label>
+              <output class="range-value tnum" for="calc-share" id="calc-share-out">50%</output>
+              <input type="range" id="calc-share" name="parcela" min="10" max="80" step="5" value="50" list="calc-share-marks">
+              <datalist id="calc-share-marks"><option value="30"></option><option value="50"></option><option value="70"></option></datalist>
+            </div>
+          </div>
+          <div class="calc-result">
+            <p class="calc-number"><output class="tnum" id="calc-result" for="calc-people calc-hours calc-share">≈ 104</output><span class="calc-unit">h/mês</span></p>
+            <p class="calc-label">potencial de horas liberadas no cenário</p>
+            <p class="calc-formula">
+              <span>pessoas × horas por semana × 4,33 semanas × parcela</span>
+              <span class="tnum" id="calc-formula-live">6 × 8 × 4,33 × 50% ≈ 104 h/mês</span>
+            </p>
+          </div>
+          <p class="calc-note" id="calc-note">Valores iniciais ilustrativos. Este é um cenário montado com os seus números, não um resultado da Clax. O número real só existe depois do mapa, com linha de base medida.</p>
+          <p class="visually-hidden" id="calc-live" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section faq" id="perguntas" aria-labelledby="perguntas-title" data-progress-section>
+      <div class="wrap faq-grid">
+        <div class="faq-head">
+          <h2 class="h2" id="perguntas-title">As perguntas, <strong>antes</strong> da conversa.</h2>
+        </div>
+        <div class="faq-list">
+          <details class="qa">
+            <summary>Isso é I.A. ou automação?</summary>
+            <p>As duas coisas, com etiqueta. O que tem critério objetivo é regra e roda como software comum. O que envolve linguagem é Assistente de I.A., com escopo escrito. O que envolve decisão fica com gente. Cada entrega diz qual é qual.</p>
+          </details>
+          <details class="qa">
+            <summary>Por que não usar uma ferramenta de chat de I.A. e pronto?</summary>
+            <p>Use, para escrever e resumir. O que a Clax faz é outra coisa: ligar sistemas, dar escopo, registrar a execução e nomear um responsável. Ferramenta não assume responsabilidade; operação precisa de quem assuma.</p>
+          </details>
+          <details class="qa">
+            <summary>O Assistente de I.A. substitui a minha equipe?</summary>
+            <p>Não é a premissa. Ele assume o repetitivo e encaminha exceções com contexto e protocolo. Decisão profissional, negociação e situação sensível continuam com pessoas, por desenho.</p>
+          </details>
+          <details class="qa">
+            <summary>E os meus dados?</summary>
+            <p>O cliente é o controlador; a Clax trata os dados em nome dele, para a finalidade contratada, com retenção e acesso escritos antes da primeira execução. Não treinamos modelos com os seus dados.</p>
+          </details>
+          <details class="qa">
+            <summary>Quanto custa?</summary>
+            <p>Depende do fluxo, do volume e das integrações. Por isso o primeiro entregável é um mapa, não um orçamento no escuro. O diagnóstico é pago, de propósito: compromisso dos dois lados e um documento que é seu, contrate a Clax ou não.</p>
+          </details>
+          <details class="qa">
+            <summary>Quem responde quando algo falha?</summary>
+            <p>Há um responsável pela revisão, nomeado no contrato de sustentação. O registro de execução mostra o que rodou, o que foi exceção e quem resolveu.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="briefing" aria-labelledby="briefing-title">
+      <div class="wrap closing-grid">
+        <div class="closing-copy">
+          <h2 class="h2" id="briefing-title">Comece por um fluxo. <strong>Um só.</strong></h2>
+          <p class="closing-lede">Descreva a tarefa que mais se repete na sua operação. O resumo é montado aqui, para você copiar ou baixar e levar à primeira conversa. O primeiro entregável da Clax é o mapa desse fluxo.</p>
+        </div>
+
+        <form class="brief-form" id="brief-form" novalidate aria-describedby="brief-notice">
+          <p class="brief-notice" id="brief-notice"><strong>Prévia:</strong> este briefing é preparado no seu navegador. Nada é enviado à Clax.</p>
+
+          <div class="field">
+            <label for="brief-task">Qual tarefa mais se repete? <span class="req">obrigatório</span></label>
+            <textarea id="brief-task" name="tarefa" rows="4" required aria-describedby="brief-task-hint brief-task-error" placeholder="Ex.: conferir as notas que chegam por e-mail e lançar no ERP"></textarea>
+            <p class="hint" id="brief-task-hint">Uma frase basta. Quem faz, quando e com que exceção ajuda.</p>
+            <p class="error" id="brief-task-error" hidden>Descreva a tarefa em pelo menos 10 caracteres.</p>
+          </div>
+
+          <div class="field-pair">
+            <div class="field">
+              <label for="brief-company">Empresa <span class="opt">opcional</span></label>
+              <input type="text" id="brief-company" name="empresa" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="brief-name">Seu nome <span class="opt">opcional</span></label>
+              <input type="text" id="brief-name" name="nome" autocomplete="name">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="brief-systems">Sistemas envolvidos <span class="req">obrigatório</span></label>
+            <input type="text" id="brief-systems" name="sistemas" required aria-describedby="brief-systems-error" placeholder="Ex.: e-mail, ERP, planilha">
+            <p class="error" id="brief-systems-error" hidden>Informe ao menos um sistema, mesmo que seja uma planilha.</p>
+          </div>
+
+          <div class="field">
+            <label for="brief-frequency">Com que frequência acontece? <span class="req">obrigatório</span></label>
+            <select id="brief-frequency" name="frequencia" required aria-describedby="brief-frequency-error">
+              <option value="">Escolha uma opção</option>
+              <option>Várias vezes por dia</option>
+              <option>Uma vez por dia</option>
+              <option>Algumas vezes por semana</option>
+              <option>Uma vez por semana</option>
+              <option>No fechamento do mês</option>
+              <option>Não sei dizer</option>
+            </select>
+            <p class="error" id="brief-frequency-error" hidden>Escolha a frequência, ou “Não sei dizer”.</p>
+          </div>
+
+          <div class="brief-actions">
+            <button class="btn btn-solid" type="button" id="brief-generate">Gerar resumo</button>
+          </div>
+          <noscript><p class="hint">Sem JavaScript, o resumo não é gerado. Você pode copiar o que escreveu nos campos.</p></noscript>
+
+          <div class="brief-output" id="brief-output" hidden>
+            <label for="brief-summary">Resumo do briefing</label>
+            <textarea id="brief-summary" rows="9" readonly></textarea>
+            <div class="brief-actions">
+              <button class="btn btn-solid" type="button" id="brief-copy">Copiar resumo</button>
+              <button class="btn btn-ghost" type="button" id="brief-download">Baixar .txt</button>
+            </div>
+          </div>
+          <p class="brief-status" id="brief-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <p class="footer-mark" aria-hidden="true">clax<span class="wordmark-dot">.</span></p>
+      <div class="footer-meta">
+        <p class="legal">Clax é uma marca de Rebird Tecnologia Ltda. · <span class="legal-cnpj">CNPJ 69.813.320/0001-67</span><br>Minas Gerais • Brasil</p>
+        <ul class="footer-links">
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#metodo">Método</a></li>
+          <li><a href="#perguntas">Perguntas</a></li>
+          <li><button class="link-button" type="button" id="privacy-open" aria-haspopup="dialog">Privacidade desta prévia</button></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="dialog-body">
+      <h2 class="h3" id="privacy-title">Privacidade desta prévia</h2>
+      <p>Esta página é uma prévia do site da Clax. O que vale aqui:</p>
+      <ul>
+        <li>O briefing é montado no seu navegador. O código da página não envia o que você escreve a nenhum servidor.</li>
+        <li>O código da página não grava dados no navegador e não carrega fontes, scripts ou serviços de terceiros.</li>
+        <li>O arquivo .txt e o texto copiado ficam com você.</li>
+      </ul>
+      <p>A política de privacidade da Clax está em preparação e será publicada antes de existir qualquer canal de envio.</p>
+      <form method="dialog"><button class="btn btn-solid" type="submit">Fechar</button></form>
+    </div>
+  </dialog>
+</body>
+</html>
