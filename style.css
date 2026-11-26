@@ -535,6 +535,30 @@ html:not(.js) .field-range input, html:not(.js) #brief-generate { display: none;
 .footer-links a:hover, .link-button:hover { text-decoration-color: var(--noir); }
 .footer-note { font-size: var(--fs-1); color: var(--ink-soft); }
 
+/* ---------- Contato e Política de Privacidade ---------- */
+.closing-contact { margin-top: 20px; max-width: 42ch; font-size: var(--fs-2); color: var(--ink-soft); }
+.closing-contact a, .legal a, .policy-body a {
+  color: var(--noir); font-weight: 500;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgb(10 12 16 / .4);
+}
+.closing-contact a:hover, .legal a:hover, .policy-body a:hover { text-decoration-color: var(--noir); }
+.policy-page { background: var(--light); color: var(--noir); }
+.policy-page .policy :focus-visible { outline-color: var(--noir); }
+.policy-back { min-height: 44px; padding: 0 18px; }
+.policy { padding-block: clamp(56px, 7vw, 112px) clamp(72px, 8vw, 128px); }
+.policy-wrap { display: grid; gap: clamp(40px, 5vw, 72px); }
+@media (min-width: 960px) {
+  .policy-wrap { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(48px, 6vw, 112px); align-items: start; }
+  .policy-head { position: sticky; top: calc(var(--header-h) + 48px); }
+}
+.policy-version { margin-top: 20px; font-size: var(--fs-2); color: var(--ink-soft); }
+.policy-lede { margin-top: 12px; max-width: 34ch; color: var(--ink-soft); }
+.policy-body { display: grid; gap: clamp(28px, 3vw, 40px); max-width: 68ch; }
+.policy-body section { display: grid; gap: 14px; }
+.policy-body section + section { border-top: 1px solid var(--line-light); padding-top: clamp(28px, 3vw, 40px); }
+.policy-body h2 { font-family: var(--serif); font-weight: 600; font-size: var(--fs-4); line-height: var(--lh-snug); }
+.policy-body ul { display: grid; gap: 8px; padding-left: 1.1em; list-style: disc; }
+
 /* ---------- Diálogo de privacidade ---------- */
 .privacy-dialog {
   width: min(560px, calc(100% - 32px)); padding: 0; border: 0; border-radius: var(--r-doc);
